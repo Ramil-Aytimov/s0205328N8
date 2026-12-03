@@ -1,7 +1,7 @@
 "use strict";
 
 // Адрес формы на formcarry.com: замените YOUR_FORM_ID на свой идентификатор
-const FORM_ENDPOINT = "https://formcarry.com/s/YOUR_FORM_ID";
+const FORM_ENDPOINT = "https://formcarry.com/s/jefUjvne4YK";
 const STORAGE_KEY = "feedbackFormData";
 const POPUP_HASH = "#feedback";
 const FIELD_NAMES = ["fullname", "email", "phone", "organization", "message"];
