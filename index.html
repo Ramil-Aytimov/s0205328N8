@@ -1,70 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 
+
 <head>
+    <!-- Кодировка UTF-8, чтобы русские буквы отображались правильно -->
     <meta charset="UTF-8">
+    <!-- Ширина страницы равна ширине экрана устройства, масштаб 100% (нужно для телефонов) -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Текст на вкладке браузера -->
     <title>Обратная связь</title>
+    <!-- Подключение файла стилей style.css -->
     <link rel="stylesheet" href="style.css">
+    <!-- Подключение скрипта; defer: файл загружается параллельно и выполняется после разбора HTML -->
     <script src="script.js" defer></script>
 </head>
 
+
 <body>
 
+
 <main class="page">
+    <!-- Главный заголовок страницы -->
     <h1>Контакты</h1>
+    <!-- Абзац с приглашением написать -->
     <p>Есть вопрос или предложение? Напишите нам, и мы ответим как можно скорее.</p>
+    <!-- Кнопка открытия формы. type="button" — не отправляет форму; id нужен скрипту, чтобы найти кнопку;
+         btn — класс оформления кнопки -->
     <button type="button" id="open-form" class="btn">Обратная связь</button>
 </main>
 
 <!-- Попап поверх страницы; по умолчанию скрыт -->
+<!-- Затемнённый фон на весь экран. id="popup" — для скрипта; popup-overlay — оформление в CSS;
+     hidden — атрибут, который скрывает блок (скрипт его снимает при открытии формы) -->
 <div id="popup" class="popup-overlay" hidden>
+    <!-- Окно попапа. role="dialog" сообщает, что это диалоговое окно; aria-modal="true" — окно блокирует
+         остальную страницу; aria-labelledby указывает на заголовок, который описывает окно -->
     <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <!-- Кнопка-крестик; aria-label — подпись для экранных читалок, так как текста у кнопки нет;
+             &times; — символ × -->
         <button type="button" id="close-form" class="close-btn" aria-label="Закрыть форму">&times;</button>
+        <!-- Заголовок окна; id связан с aria-labelledby выше -->
         <h2 id="popup-title">Форма обратной связи</h2>
 
+        <!-- Форма. action="#" и method="post" — заглушки: данные отправляет скрипт через fetch,
+             а не браузер -->
         <form id="feedback-form" action="#" method="post">
+            <!-- Строка из двух полей; на экране от 600px поля встают в две колонки -->
             <div class="row">
+                <!-- Абзац-обёртка одного поля (field — класс оформления отступов) -->
                 <p class="field">
+                    <!-- Подпись поля; for совпадает с id поля; visually-hidden скрывает её визуально,
+                         но экранные читалки её читают -->
                     <label for="fullname" class="visually-hidden">ФИО</label>
+                    <!-- Текстовое поле ФИО; name — имя поля при отправке; placeholder — серая подсказка
+                         (звёздочка означает «обязательно»); autocomplete="name" — браузер предложит свои данные;
+                         required — поле обязательно -->
                     <input type="text" id="fullname" name="fullname" placeholder="ФИО *"
                            autocomplete="name" required>
                 </p>
                 <p class="field">
+                    <!-- Подпись поля «Организация» -->
                     <label for="organization" class="visually-hidden">Организация</label>
+                    <!-- Поле организации; не обязательное (нет required) -->
                     <input type="text" id="organization" name="organization" placeholder="Организация"
                            autocomplete="organization">
                 </p>
             </div>
 
+            <!-- Вторая строка из двух полей -->
             <div class="row">
                 <p class="field">
+                    <!-- Подпись поля Email -->
                     <label for="email" class="visually-hidden">Email</label>
+                    <!-- type="email": браузер сам проверяет, что введён адрес с символом @ -->
                     <input type="email" id="email" name="email" placeholder="Email *"
                            autocomplete="email" required>
                 </p>
                 <p class="field">
+                    <!-- Подпись поля «Телефон» -->
                     <label for="phone" class="visually-hidden">Телефон</label>
+                    <!-- type="tel": на телефоне откроется цифровая клавиатура;
+                         pattern — шаблон: от 6 до 20 символов из цифр, плюса, пробела и дефиса;
+                         title — подсказка, которая показывается при неверном вводе -->
                     <input type="tel" id="phone" name="phone" placeholder="Телефон"
                            autocomplete="tel" pattern="[0-9+ \-]{6,20}"
                            title="Цифры, пробелы, знаки + и -, от 6 до 20 символов">
                 </p>
             </div>
 
+            <!-- Поле сообщения на всю ширину -->
             <p class="field">
+                <!-- Подпись поля «Сообщение» -->
                 <label for="message" class="visually-hidden">Сообщение</label>
+                <!-- Многострочное поле; rows="3" — высота в три строки (компактно для телефона);
+                     required — обязательно -->
                 <textarea id="message" name="message" rows="3" placeholder="Сообщение *" required></textarea>
             </p>
 
+            <!-- Согласие с политикой обработки данных -->
             <p class="consent">
+                <!-- Флажок; required — отправить форму без галочки нельзя -->
                 <input type="checkbox" id="consent" name="consent" required>
+                <!-- Текст согласия; клик по нему тоже ставит галочку (связь через for) -->
                 <label for="consent">Я согласен(на) с политикой обработки персональных данных</label>
             </p>
 
+            <!-- Кнопка отправки; type="submit" запускает отправку формы (её перехватывает скрипт);
+                 btn-block растягивает кнопку на всю ширину -->
             <button type="submit" id="submit-button" class="btn btn-block">Отправить</button>
         </form>
 
-        <!-- Сообщение об успехе или ошибке -->
+        <!-- Сообщение об успехе или ошибке. role="status" — экранные читалки озвучат текст при появлении;
+             hidden — пока сообщения нет, абзац скрыт (скрипт его покажет) -->
         <p id="status" class="status" role="status" hidden></p>
     </div>
 </div>
